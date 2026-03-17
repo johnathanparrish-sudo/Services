@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WLK Professionals | Landscape Maintenance</title>
+  <meta
+    name="description"
+    content="WLK Professionals provides reliable landscape maintenance, lawn care, shrub trimming, irrigation checks, and commercial grounds services."
+  />
+  <style>
+    :root {
+      --hunter-green: #355e3b;
+      --hunter-green-dark: #24452a;
+      --blue: #1f5f8b;
+      --blue-dark: #174766;
+      --light-bg: #f4f8f6;
+      --white: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6773;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+      --max-width: 1150px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      box-shadow: var(--shadow);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--white);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    header {
+      background:
+        linear-gradient(rgba(36, 69, 42, 0.78), rgba(31, 95, 139, 0.72)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+      color: var(--white);
+      min-height: 95vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      padding: 22px 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: #b9d7ea;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      font-weight: 600;
+    }
+
+    .hero {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 50px 0 80px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+      color: #eaf4f7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--hunter-green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .services-grid,
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card,
+    .review,
+    .contact-box,
+    .quote-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .card h3,
+    .contact-box h3,
+    .quote-box h3 {
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-height: 340px;
+      object-fit: cover;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      color: var(--hunter-green-dark);
+      margin-bottom: 14px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      background: #edf5f1;
+      border-left: 5px solid var(--blue);
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--hunter-green-dark);
+      margin-bottom: 4px;
+    }
+
+    .review {
+      font-style: italic;
+    }
+
+    .review footer {
+      margin-top: 14px;
+      font-style: normal;
+      font-weight: 700;
+      color: var(--hunter-green-dark);
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--hunter-green), var(--blue));
+      color: var(--white);
+      border-radius: 28px;
+      text-align: center;
+      padding: 52px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .cta p {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: #ecf7fb;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ccd6dd;
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-note {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #1f2f2a;
+      color: #d7e6df;
+      text-align: center;
+      padding: 26px 0;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 920px) {
+      .services-grid,
+      .reviews-grid,
+      .about-grid,
+      .contact-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-wrap {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <nav>
+      <div class="container nav-wrap">
+        <div class="logo">WLK <span>Professionals</span></div>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#quote">Quote Request</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="container hero-content">
+        <h1>Professional Landscape Maintenance That Keeps Properties Looking Their Best</h1>
+        <p>
+          WLK Professionals delivers dependable lawn care, hedge trimming,
+          seasonal cleanups, irrigation monitoring, and commercial grounds maintenance
+          with the quality and consistency property owners expect.
+        </p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn">Request a Quote</a>
+          <a href="mailto:Johnathan.parrish@gmail.com" class="btn btn-secondary">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Services</h2>
+          <p>
+            We provide reliable landscape maintenance solutions for residential,
+            commercial, HOA, and multi-property clients.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="card">
+            <h3>Lawn Maintenance</h3>
+            <p>Scheduled mowing, edging, weed control, and routine care.</p>
+          </div>
+          <div class="card">
+            <h3>Hedge & Shrub Trimming</h3>
+            <p>Professional trimming and shaping to improve curb appeal.</p>
+          </div>
+          <div class="card">
+            <h3>Seasonal Cleanups</h3>
+            <p>Spring and fall cleanup services, debris clearing, and mulch refresh.</p>
+          </div>
+          <div class="card">
+            <h3>Irrigation Checks</h3>
+            <p>Routine sprinkler inspections to improve coverage and reduce waste.</p>
+          </div>
+          <div class="card">
+            <h3>Commercial Grounds Care</h3>
+            <p>Reliable maintenance plans for offices, HOAs, retail centers, and more.</p>
+          </div>
+          <div class="card">
+            <h3>Property Appearance Management</h3>
+            <p>Ongoing service plans to keep exteriors polished and professional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1200&q=80"
+            alt="Landscape maintenance crew caring for a commercial property"
+          />
+        </div>
+
+        <div class="about-text">
+          <h2>About WLK Professionals</h2>
+          <p>
+            WLK Professionals is committed to delivering dependable, high-quality
+            landscape maintenance services for clients who value professionalism,
+            consistency, and responsive service.
+          </p>
+          <p>
+            From routine lawn care to full-service property maintenance,
+            we help protect curb appeal and create outdoor spaces that look
+            clean, healthy, and professionally maintained year-round.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>10+</strong>
+              Years Experience
+            </div>
+            <div class="stat">
+              <strong>250+</strong>
+              Properties Served
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              Client Focused
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-title">
+          <h2>Client Reviews</h2>
+          <p>Property owners trust WLK Professionals for reliable service and consistent results.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review">
+            “WLK Professionals helped improve the appearance of our property almost immediately.”
+            <footer>— Commercial Property Manager</footer>
+          </div>
+          <div class="review">
+            “They’re consistent, responsive, and do excellent work.”
+            <footer>— Residential Client</footer>
+          </div>
+          <div class="review">
+            “Great communication and great results.”
+            <footer>— HOA Representative</footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Dependable Service. Professional Results.</h2>
+          <p>
+            Whether you manage one property or multiple sites, WLK Professionals
+            is ready to provide a maintenance plan tailored to your needs.
+          </p>
+          <a href="#quote" class="btn">Get Your Free Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="container">
+        <div class="section-title">
+          <h2>Request a Quote</h2>
+          <p>Fill out the form below to request service.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="quote-box">
+            <h3>Quote Request Form</h3>
+
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <input type="hidden" name="_subject" value="New Quote Request - WLK Professionals" />
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <input type="text" name="full_name" placeholder="Full Name" required />
+              <input type="text" name="company_name" placeholder="Company Name (optional)" />
+              <input type="email" name="email" placeholder="Email Address" required />
+              <input type="tel" name="phone" placeholder="Phone Number" required />
+              <input type="text" name="property_address" placeholder="Property Address or Service Area" required />
+
+              <select name="service" required>
+                <option value="">Select a Service</option>
+                <option value="Lawn Maintenance">Lawn Maintenance</option>
+                <option value="Hedge & Shrub Trimming">Hedge & Shrub Trimming</option>
+                <option value="Seasonal Cleanups">Seasonal Cleanups</option>
+                <option value="Irrigation Checks">Irrigation Checks</option>
+                <option value="Commercial Grounds Care">Commercial Grounds Care</option>
+                <option value="Multiple Services">Multiple Services</option>
+              </select>
+
+              <textarea
+                name="project_details"
+                placeholder="Please describe your property, preferred schedule, and details about the work needed..."
+                required
+              ></textarea>
+
+              <button type="submit" class="btn">Submit Quote Request</button>
+            </form>
+
+            <p class="form-note">
+              In Formspree, set the recipient email to <strong>Johnathan.parrish@gmail.com</strong>
+              and configure the redirect URL to your <strong>thank-you.html</strong> page.
+            </p>
+          </div>
+
+          <div class="contact-box" id="contact">
+            <h3>Contact Information</h3>
+            <div class="contact-info">
+              <p><strong>Company:</strong> WLK Professionals</p>
+              <p><strong>Email:</strong> <a href="mailto:Johnathan.parrish@gmail.com">Johnathan.parrish@gmail.com</a></p>
+              <p><strong>Service Area:</strong> Your City, Your County</p>
+              <p><strong>Business Hours:</strong> Monday - Saturday, 7:00 AM - 6:00 PM</p>
+            </div>
+
+            <br />
+
+            <h3>Why Choose Us</h3>
+            <p>
+              We focus on dependable scheduling, attention to detail, and professional
+              communication so your property always reflects well on your home or business.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 WLK Professionals. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
